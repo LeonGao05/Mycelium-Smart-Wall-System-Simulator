@@ -210,11 +210,13 @@ var MW = (window.MW = window.MW || {});
   }
 
   /**
-   * Underside fill from the strip of the module on the row below.
-   * Bottom row has no neighbor below — still light its own lower S-curve
-   * (mesh only; no wall wash onto furniture).
+   * Underside fill on the lower S-curve when strip light is on.
+   * - If a module sits on the row below, its strip lights this panel.
+   * - If nothing is below (visual bottom of a column / stack), light from
+   *   this panel's own strip — not only when r === rows-1 (Scene 1 often
+   *   bottoms out on an earlier row).
    */
-  function underlitAmount(c, r, tiles, intensity, rowCount) {
+  function underlitAmount(c, r, tiles, intensity) {
     if (!intensity) return 0;
     // Same scale as strip wash: slider max = former ~50%
     const inten = intensity * 0.5;
@@ -229,8 +231,8 @@ var MW = (window.MW = window.MW || {});
         return inten;
       }
     }
-    if (rowCount != null && r === rowCount - 1) return inten;
-    return 0;
+    // Stack-bottom (no neighbor below): own strip lights the lower belly
+    return inten;
   }
 
   const VERT = `
@@ -892,7 +894,7 @@ var MW = (window.MW = window.MW || {});
           pass: 0,
           spec: 0.085,
           underLit: world.stripLight
-            ? underlitAmount(c, r, world.tiles, world.stripIntensity, scene.rows)
+            ? underlitAmount(c, r, world.tiles, world.stripIntensity)
             : 0,
         });
         if (tile.type === "light" && tile.active !== false) {
@@ -954,7 +956,7 @@ var MW = (window.MW = window.MW || {});
         pass: 0,
         spec: 0.04,
         underLit: world.stripLight
-          ? underlitAmount(c, r, world.tiles, world.stripIntensity, scene.rows)
+          ? underlitAmount(c, r, world.tiles, world.stripIntensity)
           : 0,
       });
       if (world.stripLight) {
