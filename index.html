@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mycelium Wall</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d8d8d8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=95">
+</head>
+<body>
+  <main class="stage">
+    <div class="viewport" id="viewport">
+      <div class="room" id="room" data-scene="desk">
+        <canvas id="view" class="view"></canvas>
+        <div class="wall-mount" id="wallMount">
+          <p class="empty-hint" id="emptyHint">Click an empty cell to place a panel</p>
+          <div class="wall-grid shape-square" id="wallGrid"></div>
+          <div class="guide guide-v" id="guideV"></div>
+          <div class="guide guide-h" id="guideH"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button type="button" class="panel-toggle" id="panelToggle" aria-expanded="true" aria-controls="sidePanel" title="Collapse panel">
+    <span class="panel-toggle-bars" aria-hidden="true"></span>
+  </button>
+
+  <aside class="panel" id="sidePanel" data-page="intro">
+    <div class="panel-scroll">
+      <header class="panel-head">
+        <div class="seg panel-tabs" id="panelTabs" role="tablist" aria-label="Panel pages">
+          <button type="button" role="tab" data-page="intro" aria-selected="true" aria-pressed="true">Introduction</button>
+          <button type="button" role="tab" data-page="controls" aria-selected="false" aria-pressed="false">Controls</button>
+        </div>
+        <button type="button" class="panel-close" id="panelClose" aria-label="Collapse panel">‹</button>
+      </header>
+
+      <div class="panel-page" id="pageIntro" role="tabpanel">
+        <section class="section intro-hero">
+          <h3 class="intro-title">Overview</h3>
+          <p class="intro-copy">Mycelium Wall System is an adaptive bio-based smart wall built on natural mycelium panels and a modular architecture. It combines interior finishing, acoustic comfort, ambient lighting and environmental functions into one unified system, allowing modules to be arranged, upgraded and expanded according to different spatial needs. Through modular components and mobile app connectivity, the system responds to indoor conditions and creates a quieter, warmer and healthier living environment.</p>
+        </section>
+
+        <section class="section">
+          <h3 class="intro-title">Acoustic</h3>
+          <p class="intro-copy">The mycelium wall system adopts natural mycelium bio-material with customized curved surface structures, which effectively optimizes indoor acoustic environments through sound absorption and scattering. The modular textured panels reduce indoor reverberation and background noise, delivering a soft, quiet and comfortable acoustic atmosphere for interior spaces.</p>
+        </section>
+
+        <section class="section">
+          <h3 class="intro-title">Lighting</h3>
+          <p class="intro-copy">LED light strips are installed behind the mycelium panels, producing soft ambient light that diffuses through the gaps between modules. The concealed lighting gently highlights the wall surface and creates a warm, layered spatial atmosphere.</p>
+        </section>
+
+        <section class="section">
+          <h3 class="intro-title">Smart Module Expansion</h3>
+          <p class="intro-copy">As a scalable modular wall system, all square mycelium wall units support free combination and functional component replacement. Based on the basic decorative and acoustic modules, users can freely add embedded temperature and humidity sensing modules, environmental monitoring components, and air purification modules. The replaceable modular structure realizes real-time indoor temperature and humidity detection, environmental data perception, and active air purification. This smart wall system can also be connected and coordinated with a mobile app, enabling remote monitoring and control of the indoor environment. Integrating decoration, acoustic optimization, environmental monitoring and air purification, it forms an adaptive bio-based smart wall system.</p>
+        </section>
+      </div>
+
+      <div class="panel-page" id="pageControls" role="tabpanel" hidden>
+        <section class="section">
+          <div class="section-head"><h3>Lighting</h3></div>
+          <div class="seg" id="timeFloat">
+            <button type="button" data-time="day" aria-pressed="true">Day</button>
+            <button type="button" data-time="evening" aria-pressed="false">Night</button>
+          </div>
+          <div class="section-head" style="margin-top:14px"><h3>Strip light</h3><span id="stripLightLabel">Off</span></div>
+          <div class="seg" id="stripLightSeg">
+            <button type="button" data-strip="off" aria-pressed="true">Off</button>
+            <button type="button" data-strip="on" aria-pressed="false">On</button>
+          </div>
+          <label class="slider-row" id="stripIntensityRow" hidden>
+            <input type="range" id="stripIntensity" min="15" max="100" value="100" step="1" />
+          </label>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h3>Scene</h3></div>
+          <div class="seg" id="sceneSeg">
+            <button type="button" data-scene="desk" aria-pressed="true">Scene 1</button>
+            <button type="button" data-scene="lounge" aria-pressed="false">Scene 2</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h3>Shape</h3>
+            <span>Whole wall</span>
+          </div>
+          <div class="seg" id="shapeSeg">
+            <button type="button" data-shape="square" aria-pressed="true">Square</button>
+            <button type="button" data-shape="circle" aria-pressed="false">Circle</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h3>Material</h3><span id="materialName">Natural</span></div>
+          <div class="swatch-grid cols-2" id="materialGrid"></div>
+        </section>
+
+        <section class="section" id="colorSection">
+          <div class="section-head"><h3>Color</h3><span id="colorName">Natural</span></div>
+          <div class="swatch-grid cols-3" id="colorGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel-foot" id="panelFoot">
+      <p id="statusText">Settings for the next module</p>
+      <div class="foot-row">
+        <button type="button" class="text-btn" id="removeBtn" hidden>Remove</button>
+        <button type="button" class="text-btn" id="clearBtn">Clear wall</button>
+        <button type="button" class="text-btn" id="undoBtn" disabled>Undo</button>
+        <button type="button" class="text-btn" id="selectAllBtn">Select all</button>
+      </div>
+    </div>
+  </aside>
+
+  <canvas id="ghost" class="ghost"></canvas>
+  <canvas id="snap" class="snap"></canvas>
+  <div id="dragTag" class="drag-tag"></div>
+
+  <script src="js/render.js?v=95"></script>
+  <script src="js/scenes.js?v=95"></script>
+  <script src="js/panel-meshes.js?v=95"></script>
+  <script src="js/world.js?v=95"></script>
+  <script src="js/app.js?v=95"></script>
+</body>
+</html>
